@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUILDFlow AI — Steel & Cement Inventory & Billing ERP</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --sidebar: #0f172a;
+      --sidebar-hover: #1e293b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --accent: #f59e0b;
+      --teal: #0d9488;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --input-bg: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark-mode {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-alt: #1f2937;
+      --sidebar: #030712;
+      --sidebar-hover: #111827;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --input-bg: #1f2937;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* ================= LOGIN SCREEN ================= */
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      background: var(--surface);
+    }
+    @media (max-width: 900px) {
+      .login-screen { grid-template-columns: 1fr; }
+      .login-hero { display: none; }
+    }
+    .login-hero {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+      color: #fff;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, transparent 70%);
+      bottom: -100px;
+      right: -100px;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .hero-copy h1 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.8px;
+      margin-bottom: 18px;
+    }
+    .hero-copy p {
+      color: #cbd5e1;
+      font-size: 16px;
+      max-width: 460px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 24px;
+    }
+    .hero-stats div strong {
+      display: block;
+      font-size: 20px;
+      color: #f59e0b;
+    }
+    .hero-stats div span {
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .login-form-side {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: var(--bg);
+    }
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .login-box h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .login-box p.sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    /* ================= FORM & BUTTONS ================= */
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      background: var(--input-bg);
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #0f766e; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-ghost { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { opacity: 0.85; }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    /* ================= APP SHELL ================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+    .sidebar {
+      width: 250px;
+      background: var(--sidebar);
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px; }
+      .sidebar-brand { padding: 0 8px 0 0; border-bottom: none; margin-bottom: 0; }
+      .nav-item { width: auto; margin-bottom: 0; padding: 8px 12px; font-size: 13px; }
+      .sidebar-footer { display: none; }
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
+    }
+    .sidebar-brand h2 { font-size: 18px; font-weight: 800; color: #fff; }
+    .sidebar-brand small { display: block; font-size: 11px; color: #94a3b8; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+    .nav-item.active {
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+    }
+    .user-chip {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .user-chip strong { display: block; color: #fff; text-transform: uppercase; }
+    .user-chip span { color: #94a3b8; font-size: 11.5px; }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 { font-size: 20px; font-weight: 700; }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .content {
+      padding: 24px 28px;
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    /* ================= KPI CARDS & PANELS ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .kpi .k-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .kpi .k-val {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .kpi .k-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .kpi.danger .k-val { color: var(--danger); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .panel-header h3 { font-size: 16.5px; font-weight: 700; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Table Overflow Protection */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 540px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:hover td { background: var(--surface-alt); }
+    .nowrap { white-space: nowrap; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .b-danger { background: #fee2e2; color: #b91c1c; }
+    .b-success { background: #dcfce7; color: #15803d; }
+    .b-warning { background: #fef3c7; color: #b45309; }
+    .b-info { background: #dbeafe; color: #1d4ed8; }
+
+    .copilot-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .switch-row:last-child { border-bottom: none; }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; margin: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: .25s;
+      border-radius: 34px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .25s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    /* Invoice Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-card {
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 640px;
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .hidden { display: none !important; }
+    .error-text { color: var(--danger); font-size: 13px; margin-bottom: 14px; font-weight: 600; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      z-index: 1100;
+      max-width: 380px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= CLEAN LOGIN PAGE ================= -->
+  <section id="loginView" class="login-screen">
+    <div class="login-hero">
+      <div class="brand-mark">
+        <div class="brand-icon">B</div>
+        <span>BUILDFlow AI</span>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Steel &amp; Cement Inventory, Billing &amp; Order Intelligence.</h1>
+        <p>
+          Add your steel and cement products once to stock-in, select them directly from the dropdown during customer billing, and track live dispatch and GST invoices.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <strong>Stock-In</strong>
+          <span>One-Time Product Setup</span>
+        </div>
+        <div>
+          <strong>1-Click Bill</strong>
+          <span>Auto Dropdown &amp; GST</span>
+        </div>
+        <div>
+          <strong>AI Copilot</strong>
+          <span>Live Inventory Insights</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-form-side">
+      <div class="login-box">
+        <h2>Sign in to BUILDFlow</h2>
+        <p class="sub">Enter your authorized workspace credentials to continue.</p>
+
+        <div id="loginError" class="error-text hidden"></div>
+
+        <form id="loginForm">
+          <label for="username">Username</label>
+          <input id="username" type="text" placeholder="Enter username" autocomplete="username" required />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN ERP WORKSPACE ================= -->
+  <section id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">B</div>
+        <div>
+          <h2 id="brandTitleDisplay">BUILDFlow AI</h2>
+          <small>Steel &amp; Cement ERP</small>
+        </div>
+      </div>
+
+      <button class="nav-item active" onclick="navigate('dashboard', this)">Executive Overview</button>
+      <button class="nav-item" onclick="navigate('inventory', this)">Inventory &amp; Stock-In</button>
+      <button class="nav-item" onclick="navigate('orders', this)">Create Bill &amp; Orders</button>
+      <button class="nav-item" onclick="navigate('billing', this)">GST Invoices</button>
+      <button class="nav-item" onclick="navigate('copilot', this)">AI Copilot &amp; Forecast</button>
+      <button class="nav-item" onclick="navigate('settings', this)">Settings &amp; Users</button>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebarUser">ADMIN</strong>
+          <span id="sidebarRole">Role: Administrator</span>
+        </div>
+        <button class="btn-ghost btn-sm" style="width: 100%; background:#1e293b; color:#f8fafc; border-color:#334155;" onclick="logout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Executive Overview</h1>
+        </div>
+        <div class="topbar-actions" id="topbarActions">
+          <button id="homeResetBtn" class="btn-danger btn-sm" onclick="resetNumbersKeepProducts()">Reset Numbers to 0</button>
+          <button class="btn-ghost btn-sm" onclick="toggleDarkModeQuick()">Toggle Theme</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- KPI BAR -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <!-- VIEW 1: EXECUTIVE OVERVIEW (HOME) -->
+        <div id="view-dashboard" class="view-section">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Steel &amp; Cement Live Stock</h3>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn-amber btn-sm" onclick="navigateByName('inventory')">+ Add Product / Stock-In</button>
+                  <button class="btn-primary btn-sm" onclick="navigateByName('orders')">+ Create Bill</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Product Name</th>
+                      <th>Rate / MT</th>
+                      <th>Available Stock</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashStockBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Recent Customer Bills &amp; Orders</h3>
+                <button class="btn-ghost btn-sm" onclick="navigateByName('billing')">View All Invoices</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer</th>
+                      <th>Product</th>
+                      <th>Total (Incl. GST)</th>
+                      <th>Dispatch</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashOrdersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: INVENTORY & STOCK-IN -->
+        <div id="view-inventory" class="view-section hidden">
+          <div class="grid-2">
+            <!-- Add New Product Once -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>1. Add New Product to Stock (Saved for Billing)</h3>
+              </div>
+              <label>Product Name *</label>
+              <input id="newProdName" type="text" placeholder="e.g., JSW Neosteel TMT Bar 16mm" />
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div>
+                  <label>SKU / Code (Optional)</label>
+                  <input id="newSku" type="text" placeholder="Auto-generated if blank" />
+                </div>
+                <div>
+                  <label>Category</label>
+                  <select id="newCategory">
+                    <option value="Steel">Steel</option>
+                    <option value="Cement">Cement</option>
+                    <option value="Aggregates">Aggregates</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+                <div>
+                  <label>Rate per MT (₹) *</label>
+                  <input id="newPrice" type="number" min="1" placeholder="55000" />
+                </div>
+                <div>
+                  <label>Stock-In Qty (MT) *</label>
+                  <input id="newStock" type="number" min="0" step="0.5" value="20" />
+                </div>
+                <div>
+                  <label>Low-Stock Alert (MT)</label>
+                  <input id="newReorder" type="number" min="0" value="10" />
+                </div>
+              </div>
+
+              <button class="btn-primary" style="width:100%;" onclick="addNewProduct()">Save Product &amp; Add to Stock</button>
+            </div>
+
+            <!-- Add More Stock to Existing Product -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>2. Quick Stock-In (Existing Saved Products)</h3>
+              </div>
+              <label>Select Saved Product</label>
+              <select id="stockInProductSelect"></select>
+
+              <label>Supplier Mill / Plant</label>
+              <select id="stockInSupplier"></select>
+
+              <label>Incoming Quantity to Add (MT)</label>
+              <input id="stockInQty" type="number" min="0.5" step="0.5" value="25" />
+
+              <button class="btn-teal" style="width:100%;" onclick="quickStockIn()">Add Incoming Stock Now</button>
+            </div>
+          </div>
+
+          <!-- Full Product & Stock Master Table -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Saved Product Master &amp; Stock Ledger (Available in Billing Dropdown)</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Rate / MT</th>
+                    <th>Available Stock</th>
+                    <th>Reorder Pt.</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryMasterBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: CREATE BILL & CUSTOMER ORDERS -->
+        <div id="view-orders" class="view-section hidden">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Create Customer Bill &amp; Order</h3>
+              </div>
+              <label>Customer / Contractor</label>
+              <select id="ordCustomer"></select>
+
+              <label>Select Product (From Saved Stock)</label>
+              <select id="ordProduct" onchange="updateOrderPreview()"></select>
+
+              <label>Quantity (MT)</label>
+              <input id="ordQty" type="number" min="0.5" step="0.5" value="2" oninput="updateOrderPreview()" />
+
+              <div id="orderCalcPreview" style="background:var(--surface-alt); border:1px solid var(--border); padding:12px; border-radius:10px; font-size:13px; margin-bottom:16px;"></div>
+
+              <button class="btn-primary" style="width: 100%;" onclick="submitCustomerOrder()">Generate Bill &amp; Deduct Stock</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Add Customer / Contractor</h3>
+              </div>
+              <label>Customer / Builder Name *</label>
+              <input id="newCustName" type="text" placeholder="e.g., Brigade Infrastructure Pvt Ltd" />
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div>
+                  <label>City</label>
+                  <input id="newCustCity" type="text" value="Bengaluru" />
+                </div>
+                <div>
+                  <label>GSTIN</label>
+                  <input id="newCustGst" type="text" placeholder="29AABCB1234F1Z5" />
+                </div>
+              </div>
+
+              <button class="btn-amber" onclick="addCustomer()">Save Customer</button>
+
+              <div class="table-wrap" style="margin-top:18px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>City</th>
+                      <th>GSTIN</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Customer Order Fulfillment Pipeline</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Product Name</th>
+                    <th>Qty (MT)</th>
+                    <th>Grand Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 4: GST INVOICES -->
+        <div id="view-billing" class="view-section hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Tax Invoices &amp; Payment Collection</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Order Ref</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Taxable Value</th>
+                    <th>GST</th>
+                    <th>Invoice Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 5: AI COPILOT & FORECAST -->
+        <div id="view-copilot" class="view-section hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>BUILDFlow AI Business Copilot</h3>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input id="copilotInput" style="flex:1; min-width:240px; margin-bottom:0;" type="text"
+                value="Which steel or cement items are low stock and what should we reorder?" />
+              <button class="btn-teal" onclick="askCopilot()">Ask Copilot</button>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-ghost btn-sm" onclick="quickAsk('Show unpaid GST invoices and pending receivables')">Pending Receivables</button>
+              <button class="btn-ghost btn-sm" onclick="quickAsk('Summarize active customer orders and dispatch pipeline')">Order Pipeline</button>
+              <button class="btn-ghost btn-sm" onclick="quickAsk('Give overall business performance summary')">Executive Summary</button>
+            </div>
+            <div id="copilotOutput" class="copilot-box">
+              Ask a question to query live stock levels, customer orders, GST receivables, and 14-day reorder forecasts.
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>14-Day Demand Forecast &amp; Reorder Recommendations</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product Name</th>
+                    <th>Current Stock</th>
+                    <th>Avg Daily Sales</th>
+                    <th>14d Est. Demand</th>
+                    <th>Suggested Reorder</th>
+                    <th>Rationale</th>
+                  </tr>
+                </thead>
+                <tbody id="forecastTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 6: SETTINGS & USER MANAGEMENT -->
+        <div id="view-settings" class="view-section hidden">
+          <div class="grid-2">
+            <!-- Appearance & ERP Preferences -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Appearance &amp; ERP Preferences</h3>
+              </div>
+
+              <div class="switch-row">
+                <div>
+                  <strong>Dark Mode Theme</strong>
+                  <div style="font-size:12.5px; color:var(--muted);">Switch between light and dark interface</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="darkModeToggle" onchange="setDarkMode(this.checked)" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="switch-row">
+                <div>
+                  <strong>Auto-Generate Invoice on Order</strong>
+                  <div style="font-size:12.5px; color:var(--muted);">Automatically create GST bill when order is placed</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="autoInvoiceToggle" checked onchange="saveSettings()" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div style="margin-top:16px;">
+                <label>Workspace / Company Name</label>
+                <input id="settingCompanyName" type="text" value="BUILDFlow AI" />
+
+                <label>Default GST Tax Slab (%)</label>
+                <select id="settingGstRate">
+                  <option value="18" selected>18% GST (Standard Steel &amp; Cement)</option>
+                  <option value="28">28% GST</option>
+                  <option value="12">12% GST</option>
+                  <option value="5">5% GST (Aggregates)</option>
+                </select>
+
+                <button class="btn-primary" onclick="saveSettings()">Save Preferences</button>
+              </div>
+            </div>
+
+            <!-- Password Management -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Change Password</h3>
+              </div>
+              <label>Select User Account</label>
+              <select id="pwdUserSelect"></select>
+
+              <label>New Password</label>
+              <input id="newPasswordInput" type="password" placeholder="Enter new password (min 3 chars)" />
+
+              <label>Confirm New Password</label>
+              <input id="confirmPasswordInput" type="password" placeholder="Re-enter new password" />
+
+              <button class="btn-amber" onclick="updateUserPassword()">Update Password</button>
+            </div>
+          </div>
+
+          <!-- Add & Manage Users -->
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Add New Workspace User</h3>
+              </div>
+              <label>Username</label>
+              <input id="addUsername" type="text" placeholder="e.g., rahul_sales" />
+
+              <label>Full Name</label>
+              <input id="addFullName" type="text" placeholder="e.g., Rahul Sharma" />
+
+              <label>Role</label>
+              <select id="addUserRole">
+                <option value="Administrator">Administrator</option>
+                <option value="Sales Executive">Sales Executive</option>
+                <option value="Inventory Manager">Inventory Manager</option>
+                <option value="Accounts Officer">Accounts Officer</option>
+              </select>
+
+              <label>Initial Password</label>
+              <input id="addUserPass" type="password" placeholder="Set password" />
+
+              <button class="btn-teal" onclick="addNewUser()">Create User Account</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Active Workspace Users</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Username</th>
+                      <th>Full Name</th>
+                      <th>Role</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="usersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </section>
+
+  <!-- GST INVOICE PREVIEW MODAL -->
+  <div id="invoiceModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeInvoiceModal()">
+    <div class="modal-card" id="invoiceModalContent"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const SEED_STATE = {
+      settings: {
+        darkMode: false,
+        companyName: "BUILDFlow AI",
+        gstRate: 18,
+        autoInvoice: true
+      },
+      users: [
+        { username: "admin", fullName: "Administrator", password: "123", role: "Administrator" }
+      ],
+      products: [
+        { id: 1, sku: "STL-TMT-12", name: "Fe-550D TMT Steel Bar 12mm", category: "Steel", unit: "MT", price: 54000, stock: 14, reorder: 25, leadDays: 6, avgDaily: 3.5 },
+        { id: 2, sku: "CEM-OPC-43", name: "OPC 43 Grade Cement (50kg Bags)", category: "Cement", unit: "MT", price: 6800, stock: 18, reorder: 30, leadDays: 4, avgDaily: 4.0 },
+        { id: 3, sku: "CEM-PPC-53", name: "PPC Pozzolana Cement Bulk", category: "Cement", unit: "MT", price: 7100, stock: 68, reorder: 25, leadDays: 5, avgDaily: 2.8 },
+        { id: 4, sku: "STL-ANG-65", name: "Structural Steel Angle 65x65x6mm", category: "Steel", unit: "MT", price: 56500, stock: 5, reorder: 12, leadDays: 8, avgDaily: 0.4 },
+        { id: 5, sku: "AGG-20MM-01", name: "Crushed Stone Aggregate 20mm", category: "Aggregates", unit: "MT", price: 1350, stock: 210, reorder: 60, leadDays: 3, avgDaily: 9.5 }
+      ],
+      customers: [
+        { id: 1, name: "Apex Infra Builders", city: "Bengaluru", gstin: "29AABCA1234F1Z5" },
+        { id: 2, name: "Deccan Metro Contractors", city: "Hyderabad", gstin: "36AABCD5678G1Z2" },
+        { id: 3, name: "Kaveri Constructions", city: "Mysuru", gstin: "29AABCK9012H1Z8" }
+      ],
+      suppliers: [
+        { id: 1, name: "Vindhya Steel Mills Ltd." },
+        { id: 2, name: "Nandi Cement Works" },
+        { id: 3, name: "JSW Steel Authorized Yard" }
+      ],
+      orders: [],
+      invoices: []
+    };
+
+    let state = JSON.parse(localStorage.getItem("buildflow_erp_v5")) || structuredClone(SEED_STATE);
+    let currentUser = null;
+
+    function persist() {
+      localStorage.setItem("buildflow_erp_v5", JSON.stringify(state));
+    }
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3200);
+    }
+
+    if (state.settings && state.settings.darkMode) {
+      document.body.classList.add("dark-mode");
+    }
+
+    /* ================= AUTH ================= */
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("username").value.trim().toLowerCase();
+      const p = document.getElementById("password").value.trim();
+      const err = document.getElementById("loginError");
+
+      const matched = state.users.find(usr => usr.username.toLowerCase() === u && usr.password === p);
+      if (!matched) {
+        err.textContent = "Invalid username or password.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      err.classList.add("hidden");
+      currentUser = matched;
+      document.getElementById("sidebarUser").textContent = matched.username.toUpperCase();
+      document.getElementById("sidebarRole").textContent = `Role: ${matched.role}`;
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      applySettingsToUI();
+      renderAll();
+    });
+
+    function logout() {
+      currentUser = null;
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    /* ================= RESET NUMBERS ONLY (KEEP ALL PRODUCT NAMES) ================= */
+    function resetNumbersKeepProducts() {
+      state.products = state.products.map(p => ({
+        ...p,
+        stock: 0,
+        avgDaily: 0
+      }));
+      state.orders = [];
+      state.invoices = [];
+
+      persist();
+      renderAll();
+      toast("All stock and billing numbers reset to 0. All product names preserved.");
+    }
+
+    /* ================= SETTINGS & DARK MODE ================= */
+    function setDarkMode(enabled) {
+      state.settings.darkMode = enabled;
+      document.body.classList.toggle("dark-mode", enabled);
+      const toggleEl = document.getElementById("darkModeToggle");
+      if (toggleEl) toggleEl.checked = enabled;
+      persist();
+    }
+
+    function toggleDarkModeQuick() {
+      setDarkMode(!state.settings.darkMode);
+    }
+
+    function applySettingsToUI() {
+      document.body.classList.toggle("dark-mode", !!state.settings.darkMode);
+      document.getElementById("darkModeToggle").checked = !!state.settings.darkMode;
+      document.getElementById("autoInvoiceToggle").checked = state.settings.autoInvoice !== false;
+      document.getElementById("settingCompanyName").value = state.settings.companyName || "BUILDFlow AI";
+      document.getElementById("settingGstRate").value = String(state.settings.gstRate || 18);
+      document.getElementById("brandTitleDisplay").textContent = state.settings.companyName || "BUILDFlow AI";
+    }
+
+    function saveSettings() {
+      state.settings.companyName = document.getElementById("settingCompanyName").value.trim() || "BUILDFlow AI";
+      state.settings.gstRate = Number(document.getElementById("settingGstRate").value);
+      state.settings.autoInvoice = document.getElementById("autoInvoiceToggle").checked;
+      applySettingsToUI();
+      persist();
+      updateOrderPreview();
+      toast("Workspace settings saved.");
+    }
+
+    /* ================= USER & PASSWORD MANAGEMENT ================= */
+    function renderUsersSection() {
+      document.getElementById("pwdUserSelect").innerHTML = state.users
+        .map(u => `<option value="${u.username}">${u.username} (${u.fullName} — ${u.role})</option>`)
+        .join("");
+
+      document.getElementById("usersTableBody").innerHTML = state.users.map(u => `
+        <tr>
+          <td class="nowrap"><strong>${u.username}</strong></td>
+          <td>${u.fullName}</td>
+          <td class="nowrap"><span class="badge b-info">${u.role}</span></td>
+          <td class="nowrap">
+            ${u.username !== "admin"
+              ? `<button class="btn-danger btn-sm" onclick="deleteUser('${u.username}')">Remove</button>`
+              : `<span style="color:var(--muted); font-size:12px;">Primary Admin</span>`}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function updateUserPassword() {
+      const targetUsername = document.getElementById("pwdUserSelect").value;
+      const newPass = document.getElementById("newPasswordInput").value.trim();
+      const confirmPass = document.getElementById("confirmPasswordInput").value.trim();
+
+      if (currentUser.role !== "Administrator" && currentUser.username !== targetUsername) {
+        toast("Only Administrators can change another user's password.");
+        return;
+      }
+      if (newPass.length < 3) {
+        toast("Password must be at least 3 characters.");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        toast("Passwords do not match.");
+        return;
+      }
+
+      const userObj = state.users.find(u => u.username === targetUsername);
+      if (userObj) {
+        userObj.password = newPass;
+        persist();
+        document.getElementById("newPasswordInput").value = "";
+        document.getElementById("confirmPasswordInput").value = "";
+        toast(`Password updated for '${targetUsername}'.`);
+      }
+    }
+
+    function addNewUser() {
+      if (currentUser.role !== "Administrator") {
+        toast("Only Administrators can add new users.");
+        return;
+      }
+      const username = document.getElementById("addUsername").value.trim().toLowerCase();
+      const fullName = document.getElementById("addFullName").value.trim();
+      const role = document.getElementById("addUserRole").value;
+      const password = document.getElementById("addUserPass").value.trim();
+
+      if (!username || !fullName || password.length < 3) {
+        toast("Please fill username, full name, and a password (min 3 chars).");
+        return;
+      }
+      if (state.users.some(u => u.username.toLowerCase() === username)) {
+        toast("Username already exists.");
+        return;
+      }
+
+      state.users.push({ username, fullName, role, password });
+      persist();
+      renderUsersSection();
+      document.getElementById("addUsername").value = "";
+      document.getElementById("addFullName").value = "";
+      document.getElementById("addUserPass").value = "";
+      toast(`User '${username}' created with role ${role}.`);
+    }
+
+    function deleteUser(username) {
+      if (currentUser.role !== "Administrator") {
+        toast("Only Administrators can remove users.");
+        return;
+      }
+      state.users = state.users.filter(u => u.username !== username);
+      persist();
+      renderUsersSection();
+      toast(`User '${username}' removed.`);
+    }
+
+    /* ================= NAVIGATION ================= */
+    const TITLES = {
+      dashboard: "Executive Overview",
+      inventory: "Inventory & Stock-In",
+      orders: "Create Bill & Customer Orders",
+      billing: "GST Invoices & Receivables",
+      copilot: "AI Business Copilot & Demand Forecast",
+      settings: "Settings, Theme & User Management"
+    };
+
+    function navigate(section, btn) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      document.getElementById(`view-${section}`).classList.remove("hidden");
+      if (btn) btn.classList.add("active");
+      document.getElementById("pageTitle").textContent = TITLES[section];
+      document.getElementById("homeResetBtn").classList.toggle("hidden", section !== "dashboard");
+    }
+
+    function navigateByName(section) {
+      const buttons = Array.from(document.querySelectorAll(".nav-item"));
+      const map = { dashboard: 0, inventory: 1, orders: 2, billing: 3, copilot: 4, settings: 5 };
+      navigate(section, buttons[map[section]]);
+    }
+
+    /* ================= RENDERING ================= */
+    function renderAll() {
+      renderKPIs();
+      renderTables();
+      populateDropdowns();
+      updateOrderPreview();
+      renderUsersSection();
+    }
+
+    function renderKPIs() {
+      const lowStock = state.products.filter(p => p.stock <= p.reorder).length;
+      const totalBilled = state.invoices.reduce((s, i) => s + i.total, 0);
+      const unpaid = state.invoices.filter(i => i.status !== "Paid").reduce((s, i) => s + i.total, 0);
+      const activeOrders = state.orders.filter(o => o.status !== "Delivered").length;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi">
+          <div class="k-label">Total Billed (Incl. GST)</div>
+          <div class="k-val">₹${(totalBilled / 100000).toFixed(2)}L</div>
+          <div class="k-sub">${state.invoices.length} tax invoices generated</div>
+        </div>
+        <div class="kpi ${unpaid > 0 ? "danger" : ""}">
+          <div class="k-label">Pending Receivables</div>
+          <div class="k-val">₹${(unpaid / 100000).toFixed(2)}L</div>
+          <div class="k-sub">Unsettled customer balances</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Active Customer Orders</div>
+          <div class="k-val">${activeOrders}</div>
+          <div class="k-sub">Awaiting dispatch / delivery</div>
+        </div>
+        <div class="kpi ${lowStock > 0 ? "danger" : ""}">
+          <div class="k-label">Low-Stock Materials</div>
+          <div class="k-val">${lowStock}</div>
+          <div class="k-sub">At or below reorder point</div>
+        </div>
+      `;
+    }
+
+    function renderTables() {
+      // Home Dashboard Stock
+      document.getElementById("dashStockBody").innerHTML = state.products.map(p => {
+        const low = p.stock <= p.reorder;
+        return `
+          <tr>
+            <td class="nowrap"><strong>${p.sku}</strong></td>
+            <td>${p.name}</td>
+            <td class="nowrap">₹${p.price.toLocaleString("en-IN")}</td>
+            <td class="nowrap"><strong>${p.stock} ${p.unit}</strong></td>
+            <td class="nowrap"><span class="badge ${low ? "b-danger" : "b-success"}">${low ? "LOW STOCK" : "IN STOCK"}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      // Inventory & Stock-In Master Table
+      document.getElementById("inventoryMasterBody").innerHTML = state.products.map(p => {
+        const low = p.stock <= p.reorder;
+        return `
+          <tr>
+            <td class="nowrap"><strong>${p.sku}</strong></td>
+            <td><strong>${p.name}</strong></td>
+            <td class="nowrap">${p.category}</td>
+            <td class="nowrap">₹${p.price.toLocaleString("en-IN")}</td>
+            <td class="nowrap"><strong>${p.stock} ${p.unit}</strong></td>
+            <td class="nowrap">${p.reorder} ${p.unit}</td>
+            <td class="nowrap"><span class="badge ${low ? "b-danger" : "b-success"}">${low ? "LOW STOCK" : "IN STOCK"}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      // Home Dashboard Recent Orders
+      document.getElementById("dashOrdersBody").innerHTML = state.orders.length
+        ? state.orders.slice(0, 5).map(o => `
+          <tr>
+            <td class="nowrap"><strong>${o.orderNo}</strong></td>
+            <td>${o.customer}</td>
+            <td>${o.productName} (${o.qty} MT)</td>
+            <td class="nowrap">₹${o.total.toLocaleString("en-IN")}</td>
+            <td class="nowrap"><span class="badge ${o.status === "Delivered" ? "b-success" : "b-info"}">${o.status}</span></td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="5" style="color:var(--muted); text-align:center; padding:24px;">No bills or orders recorded yet.</td></tr>`;
+
+      // Customers Table
+      document.getElementById("customersTableBody").innerHTML = state.customers.map(c => `
+        <tr>
+          <td><strong>${c.name}</strong></td>
+          <td class="nowrap">${c.city}</td>
+          <td class="nowrap"><code>${c.gstin}</code></td>
+        </tr>
+      `).join("");
+
+      // Orders Table
+      document.getElementById("ordersTableBody").innerHTML = state.orders.length
+        ? state.orders.map(o => `
+          <tr>
+            <td class="nowrap"><strong>${o.orderNo}</strong></td>
+            <td>${o.customer}</td>
+            <td>${o.productName}</td>
+            <td class="nowrap">${o.qty} MT</td>
+            <td class="nowrap"><strong>₹${o.total.toLocaleString("en-IN")}</strong></td>
+            <td class="nowrap"><span class="badge ${o.status === "Delivered" ? "b-success" : o.status === "Dispatched" ? "b-warning" : "b-info"}">${o.status}</span></td>
+            <td class="nowrap">
+              ${o.status === "Confirmed" ? `<button class="btn-amber btn-sm" onclick="advanceOrder(${o.id}, 'Dispatched')">Dispatch</button>` : ""}
+              ${o.status === "Dispatched" ? `<button class="btn-teal btn-sm" onclick="advanceOrder(${o.id}, 'Delivered')">Mark Delivered</button>` : ""}
+              ${o.status === "Delivered" ? "Completed" : ""}
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="7" style="color:var(--muted); text-align:center; padding:24px;">No customer orders yet.</td></tr>`;
+
+      // Invoices Table
+      document.getElementById("invoicesTableBody").innerHTML = state.invoices.length
+        ? state.invoices.map(inv => `
+          <tr>
+            <td class="nowrap"><strong>${inv.invNo}</strong></td>
+            <td class="nowrap">${inv.orderNo}</td>
+            <td>${inv.customer}</td>
+            <td>${inv.productName || "-"}</td>
+            <td class="nowrap">₹${inv.taxable.toLocaleString("en-IN")}</td>
+            <td class="nowrap">₹${inv.gst.toLocaleString("en-IN")}</td>
+            <td class="nowrap"><strong>₹${inv.total.toLocaleString("en-IN")}</strong></td>
+            <td class="nowrap"><span class="badge ${inv.status === "Paid" ? "b-success" : "b-danger"}">${inv.status}</span></td>
+            <td class="nowrap" style="display:flex; gap:6px;">
+              <button class="btn-ghost btn-sm" onclick="viewInvoice(${inv.id})">View Bill</button>
+              ${inv.status !== "Paid" ? `<button class="btn-teal btn-sm" onclick="settleInvoice(${inv.id})">Mark Paid</button>` : ""}
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="9" style="color:var(--muted); text-align:center; padding:24px;">No invoices generated yet.</td></tr>`;
+
+      // Forecast Table
+      document.getElementById("forecastTableBody").innerHTML = state.products.map(p => {
+        const est14 = +(p.avgDaily * 14).toFixed(1);
+        const safety = +(p.avgDaily * Math.max(3, Math.floor(p.leadDays / 2))).toFixed(1);
+        const reorder = Math.max(0, +(est14 + safety - p.stock).toFixed(1));
+        return `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td class="nowrap">${p.stock} ${p.unit}</td>
+            <td class="nowrap">${p.avgDaily} ${p.unit}/day</td>
+            <td class="nowrap">${est14} ${p.unit}</td>
+            <td class="nowrap"><strong>${reorder > 0 ? reorder + " " + p.unit : "Sufficient"}</strong></td>
+            <td class="nowrap">14d (${est14}) + buffer (${safety}) − stock (${p.stock})</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function populateDropdowns() {
+      document.getElementById("ordCustomer").innerHTML = state.customers
+        .map(c => `<option value="${c.name}">${c.name} (${c.city})</option>`)
+        .join("");
+
+      // Every saved product appears automatically in both Billing and Quick Stock-In dropdowns
+      const billingProdOpts = state.products
+        .map(p => `<option value="${p.id}">${p.name} — ₹${p.price.toLocaleString("en-IN")}/MT (Available: ${p.stock} MT)</option>`)
+        .join("");
+      document.getElementById("ordProduct").innerHTML = billingProdOpts;
+
+      const stockInProdOpts = state.products
+        .map(p => `<option value="${p.id}">${p.name} [${p.sku}] (Current: ${p.stock} MT)</option>`)
+        .join("");
+      document.getElementById("stockInProductSelect").innerHTML = stockInProdOpts;
+
+      document.getElementById("stockInSupplier").innerHTML = state.suppliers
+        .map(s => `<option value="${s.name}">${s.name}</option>`)
+        .join("");
+    }
+
+    /* ================= STOCK-IN & PRODUCT CATALOG ================= */
+    function addNewProduct() {
+      const name = document.getElementById("newProdName").value.trim();
+      const rawSku = document.getElementById("newSku").value.trim().toUpperCase();
+      const category = document.getElementById("newCategory").value;
+      const price = Number(document.getElementById("newPrice").value);
+      const stock = Number(document.getElementById("newStock").value);
+      const reorder = Number(document.getElementById("newReorder").value);
+
+      if (!name || price <= 0 || stock < 0) {
+        toast("Please enter a valid Product Name and Rate per MT.");
+        return;
+      }
+
+      const nextId = state.products.length ? Math.max(...state.products.map(p => p.id)) + 1 : 1;
+      const sku = rawSku || `${category.slice(0, 3).toUpperCase()}-PRD-${100 + nextId}`;
+
+      state.products.push({
+        id: nextId,
+        sku,
+        name,
+        category,
+        unit: "MT",
+        price,
+        stock,
+        reorder: reorder || 10,
+        leadDays: 5,
+        avgDaily: 1.0
+      });
+
+      persist();
+      renderAll();
+
+      // Auto-select this newly added product in the billing dropdown
+      document.getElementById("ordProduct").value = String(nextId);
+      updateOrderPreview();
+
+      document.getElementById("newProdName").value = "";
+      document.getElementById("newSku").value = "";
+      document.getElementById("newPrice").value = "";
+      toast(`'${name}' saved to stock (${stock} MT) and ready in Billing dropdown!`);
+    }
+
+    function quickStockIn() {
+      const prodId = Number(document.getElementById("stockInProductSelect").value);
+      const qty = Number(document.getElementById("stockInQty").value);
+      const prod = state.products.find(p => p.id === prodId);
+
+      if (!prod || qty <= 0) {
+        toast("Enter a valid incoming quantity.");
+        return;
+      }
+
+      prod.stock = +(prod.stock + qty).toFixed(2);
+      persist();
+      renderAll();
+      toast(`Added +${qty} MT to '${prod.name}'. Total stock: ${prod.stock} MT.`);
+    }
+
+    /* ================= BILLING & CUSTOMER ORDER WORKFLOW ================= */
+    function addCustomer() {
+      const name = document.getElementById("newCustName").value.trim();
+      const city = document.getElementById("newCustCity").value.trim() || "Bengaluru";
+      const gstin = document.getElementById("newCustGst").value.trim().toUpperCase() || "29AABCB0000A1Z5";
+
+      if (!name) {
+        toast("Enter a customer name.");
+        return;
+      }
+      const nextId = state.customers.length ? Math.max(...state.customers.map(c => c.id)) + 1 : 1;
+      state.customers.push({ id: nextId, name, city, gstin });
+      persist();
+      renderAll();
+      document.getElementById("ordCustomer").value = name;
+      document.getElementById("newCustName").value = "";
+      document.getElementById("newCustGst").value = "";
+      toast(`Customer '${name}' saved.`);
+    }
+
+    function updateOrderPreview() {
+      const prodId = Number(document.getElementById("ordProduct").value);
+      const qty = Number(document.getElementById("ordQty").value) || 0;
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+      const gstRate = (state.settings.gstRate || 18) / 100;
+      const taxable = Math.round(prod.price * qty);
+      const gst = Math.round(taxable * gstRate);
+      const total = taxable + gst;
+      document.getElementById("orderCalcPreview").innerHTML = `
+        <strong>Selected:</strong> ${prod.name} (Stock: ${prod.stock} MT)<br/>
+        <strong>Billing Breakdown:</strong> Taxable ₹${taxable.toLocaleString("en-IN")} + ${state.settings.gstRate || 18}% GST ₹${gst.toLocaleString("en-IN")} =
+        <strong style="color:var(--primary);">Grand Total ₹${total.toLocaleString("en-IN")}</strong>
+      `;
+    }
+
+    function submitCustomerOrder() {
+      const customer = document.getElementById("ordCustomer").value;
+      const prodId = Number(document.getElementById("ordProduct").value);
+      const qty = Number(document.getElementById("ordQty").value);
+      const prod = state.products.find(p => p.id === prodId);
+
+      if (!prod) {
+        toast("Please select a valid product.");
+        return;
+      }
+      if (qty <= 0 || prod.stock < qty) {
+        toast(`Insufficient stock for '${prod.name}' (Available: ${prod.stock} MT).`);
+        return;
+      }
+
+      prod.stock = +(prod.stock - qty).toFixed(2);
+      const gstRate = (state.settings.gstRate || 18) / 100;
+      const taxable = Math.round(prod.price * qty);
+      const gst = Math.round(taxable * gstRate);
+      const total = taxable + gst;
+
+      const nextOrd = 100 + state.orders.length + 1;
+      const orderNo = `ORD-2026-${nextOrd}`;
+      const invNo = `GST-INV-${500 + state.invoices.length + 1}`;
+
+      state.orders.unshift({
+        id: nextOrd,
+        orderNo,
+        customer,
+        productName: prod.name,
+        qty,
+        taxable,
+        gst,
+        total,
+        status: "Confirmed"
+      });
+
+      if (state.settings.autoInvoice !== false) {
+        state.invoices.unshift({
+          id: 500 + state.invoices.length + 1,
+          invNo,
+          orderNo,
+          customer,
+          productName: prod.name,
+          qty,
+          taxable,
+          gst,
+          total,
+          status: "Pending"
+        });
+      }
+
+      persist();
+      renderAll();
+      toast(`Bill ${invNo} generated for ${prod.name} (${qty} MT)!`);
+    }
+
+    function advanceOrder(orderId, nextStatus) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (ord) {
+        ord.status = nextStatus;
+        persist();
+        renderAll();
+        toast(`${ord.orderNo} updated to ${nextStatus}.`);
+      }
+    }
+
+    function settleInvoice(invId) {
+      const inv = state.invoices.find(i => i.id === invId);
+      if (inv) {
+        inv.status = "Paid";
+        persist();
+        renderAll();
+        toast(`${inv.invNo} marked as Paid.`);
+      }
+    }
+
+    function viewInvoice(invId) {
+      const inv = state.invoices.find(i => i.id === invId);
+      const cust = state.customers.find(c => c.name === inv.customer);
+      document.getElementById("invoiceModalContent").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:start; border-bottom:2px solid var(--border); padding-bottom:14px; margin-bottom:16px;">
+          <div>
+            <h2 style="font-size:20px;">TAX INVOICE</h2>
+            <p style="font-size:12.5px; color:var(--muted);">${state.settings.companyName || "BUILDFlow AI"} — Steel &amp; Cement Distribution</p>
+          </div>
+          <div style="text-align:right; font-size:13px;">
+            <strong>${inv.invNo}</strong><br/>
+            Order Ref: ${inv.orderNo}<br/>
+            Status: <strong>${inv.status}</strong>
+          </div>
+        </div>
+        <div style="margin-bottom:16px; font-size:13.5px;">
+          <strong>Billed To:</strong> ${inv.customer}<br/>
+          <strong>GSTIN:</strong> ${cust ? cust.gstin : "29AABCB0000A1Z5"} | <strong>City:</strong> ${cust ? cust.city : "Bengaluru"}
+        </div>
+        <div class="table-wrap" style="margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>Qty</th>
+                <th>Taxable (₹)</th>
+                <th>GST (₹)</th>
+                <th>Total (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>${inv.productName || "Steel & Cement Supply"}</td>
+                <td class="nowrap">${inv.qty ? inv.qty + " MT" : "-"}</td>
+                <td class="nowrap">₹${inv.taxable.toLocaleString("en-IN")}</td>
+                <td class="nowrap">₹${inv.gst.toLocaleString("en-IN")}</td>
+                <td class="nowrap"><strong>₹${inv.total.toLocaleString("en-IN")}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button class="btn-ghost btn-sm" onclick="window.print()">Print Invoice</button>
+          <button class="btn-primary btn-sm" onclick="closeInvoiceModal()">Close</button>
+        </div>
+      `;
+      document.getElementById("invoiceModal").classList.remove("hidden");
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById("invoiceModal").classList.add("hidden");
+    }
+
+    /* ================= AI COPILOT ================= */
+    function quickAsk(q) {
+      document.getElementById("copilotInput").value = q;
+      askCopilot();
+    }
+
+    function askCopilot() {
+      const q = document.getElementById("copilotInput").value.toLowerCase();
+      const lowItems = state.products.filter(p => p.stock <= p.reorder);
+      const unpaidInvoices = state.invoices.filter(i => i.status !== "Paid");
+      const unpaidTotal = unpaidInvoices.reduce((s, i) => s + i.total, 0);
+      const activeOrders = state.orders.filter(o => o.status !== "Delivered");
+
+      let reply = "";
+      if (q.includes("overdue") || q.includes("unpaid") || q.includes("invoice") || q.includes("receivable")) {
+        reply = `There are <strong>${unpaidInvoices.length} pending GST invoice(s)</strong> totaling <strong>₹${unpaidTotal.toLocaleString("en-IN")}</strong> (${unpaidInvoices.map(i => i.invNo).join(", ") || "None"}).`;
+      } else if (q.includes("order") || q.includes("dispatch")) {
+        reply = `There are <strong>${activeOrders.length} active customer order(s)</strong> in the dispatch pipeline: ${activeOrders.map(o => `${o.orderNo} (${o.customer} — ${o.status})`).join("; ") || "None"}.`;
+      } else if (q.includes("stock") || q.includes("low") || q.includes("reorder")) {
+        const list = lowItems.map(p => `${p.name} (${p.stock} MT left vs reorder ${p.reorder} MT)`);
+        reply = `<strong>${lowItems.length} product(s)</strong> are currently at or below reorder threshold: ${list.join("; ") || "All inventory levels healthy"}.`;
+      } else {
+        reply = `<strong>Executive Summary:</strong> ${state.products.length} saved product(s), ${lowItems.length} low-stock item(s), ${activeOrders.length} active order(s), and ₹${unpaidTotal.toLocaleString("en-IN")} in pending receivables.`;
+      }
+
+      document.getElementById("copilotOutput").innerHTML = `
+        <div>${reply}</div>
+        <div style="margin-top:8px; font-size:12px; color:var(--teal);">
+          Grounded in live authorized inventory, billing &amp; order records.
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
