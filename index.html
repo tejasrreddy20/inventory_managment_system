@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUILDFlow AI — Steel & Cement Enterprise ERP</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --sidebar: #0f172a;
+      --sidebar-hover: #1e293b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --accent: #f59e0b;
+      --teal: #0d9488;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= LOGIN SCREEN (CLEAN SPLIT-SCREEN) ================= */
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      background: var(--surface);
+    }
+    @media (max-width: 900px) {
+      .login-screen { grid-template-columns: 1fr; }
+      .login-hero { display: none; }
+    }
+    .login-hero {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+      color: #fff;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, transparent 70%);
+      bottom: -100px;
+      right: -100px;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 18px;
+    }
+    .hero-copy h1 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.8px;
+      margin-bottom: 18px;
+    }
+    .hero-copy p {
+      color: #cbd5e1;
+      font-size: 16px;
+      max-width: 460px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 24px;
+    }
+    .hero-stats div strong {
+      display: block;
+      font-size: 20px;
+      color: #f59e0b;
+    }
+    .hero-stats div span {
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .login-form-side {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: #f8fafc;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .login-box h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .login-box p.sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    /* ================= FORM & BUTTONS ================= */
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 18px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #0f766e; }
+    .btn-ghost { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+    .btn-ghost:hover { background: #e2e8f0; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    /* ================= APP SHELL (SIDEBAR + MAIN) ================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 260px;
+      background: var(--sidebar);
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px;
+      flex-shrink: 0;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
+    }
+    .sidebar-brand h2 { font-size: 18px; font-weight: 800; color: #fff; }
+    .sidebar-brand small { display: block; font-size: 11px; color: #94a3b8; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+    .nav-item.active {
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+    }
+    .user-chip {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .user-chip strong { display: block; color: #fff; text-transform: uppercase; }
+    .user-chip span { color: #94a3b8; font-size: 11.5px; }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .topbar h1 { font-size: 20px; font-weight: 700; }
+    .topbar .tag {
+      font-size: 11.5px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .content {
+      padding: 28px 32px;
+      max-width: 1320px;
+      width: 100%;
+    }
+
+    /* ================= KPI CARDS & PANELS ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi .k-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .kpi .k-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--text);
+    }
+    .kpi .k-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .kpi.danger .k-val { color: var(--danger); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .panel-header h3 { font-size: 16.5px; font-weight: 700; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f8fafc;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #475569;
+      font-weight: 700;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .b-danger { background: #fee2e2; color: #b91c1c; }
+    .b-success { background: #dcfce7; color: #15803d; }
+    .b-warning { background: #fef3c7; color: #b45309; }
+    .b-info { background: #dbeafe; color: #1d4ed8; }
+
+    .copilot-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    /* Invoice Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 620px;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .hidden { display: none !important; }
+    .error-text { color: var(--danger); font-size: 13px; margin-bottom: 14px; font-weight: 600; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 1100;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= CLEAN LOGIN PAGE ================= -->
+  <section id="loginView" class="login-screen">
+    <div class="login-hero">
+      <div class="brand-mark">
+        <div class="brand-icon">B</div>
+        <span>BUILDFlow AI</span>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Steel &amp; Cement Inventory, Billing &amp; Order Intelligence.</h1>
+        <p>
+          Centralize TMT steel bars, structural sections, and cement inventory with GST-compliant billing, customer order dispatch tracking, and explainable AI demand forecasting.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <strong>Real-Time</strong>
+          <span>MT &amp; Bag Stock Ledger</span>
+        </div>
+        <div>
+          <strong>18% GST</strong>
+          <span>Automated Tax Invoicing</span>
+        </div>
+        <div>
+          <strong>AI Copilot</strong>
+          <span>Grounded Reorder Insights</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-form-side">
+      <div class="login-box">
+        <h2>Sign in to BUILDFlow</h2>
+        <p class="sub">Enter your authorized workspace credentials to continue.</p>
+
+        <div id="loginError" class="error-text hidden"></div>
+
+        <form id="loginForm">
+          <label for="username">Username</label>
+          <input id="username" type="text" placeholder="Enter username" autocomplete="username" required />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN ERP WORKSPACE ================= -->
+  <section id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">B</div>
+        <div>
+          <h2>BUILDFlow AI</h2>
+          <small>Steel &amp; Cement ERP</small>
+        </div>
+      </div>
+
+      <button class="nav-item active" onclick="navigate('dashboard', this)">Executive Overview</button>
+      <button class="nav-item" onclick="navigate('orders', this)">Customer Orders</button>
+      <button class="nav-item" onclick="navigate('billing', this)">GST Billing &amp; Invoices</button>
+      <button class="nav-item" onclick="navigate('inventory', this)">Inventory &amp; Procurement</button>
+      <button class="nav-item" onclick="navigate('copilot', this)">AI Copilot &amp; Forecast</button>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebarUser">ADMIN</strong>
+          <span id="sidebarRole">Role: Administrator</span>
+        </div>
+        <button class="btn-ghost btn-sm" style="width: 100%; margin-bottom: 8px;" onclick="resetDemoData()">Reset Workspace</button>
+        <button class="btn-ghost btn-sm" style="width: 100%;" onclick="logout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Executive Overview</h1>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="tag">Synthetic Demo Mode</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- KPI BAR -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <!-- VIEW 1: EXECUTIVE OVERVIEW -->
+        <div id="view-dashboard" class="view-section">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Steel &amp; Cement Stock Status</h3>
+                <button class="btn-primary btn-sm" onclick="navigateByName('orders')">+ New Customer Order</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Material</th>
+                    <th>Available Stock</th>
+                    <th>Reorder Pt.</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashStockBody"></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Recent Customer Orders</h3>
+                <button class="btn-ghost btn-sm" onclick="navigateByName('billing')">View Invoices</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Total (Incl. GST)</th>
+                    <th>Dispatch</th>
+                  </tr>
+                </thead>
+                <tbody id="dashOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: CUSTOMER ORDER MANAGEMENT -->
+        <div id="view-orders" class="view-section hidden">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Create Customer Order</h3>
+              </div>
+              <label>Contractor / Builder</label>
+              <select id="ordCustomer"></select>
+
+              <label>Steel / Cement Product</label>
+              <select id="ordProduct" onchange="updateOrderPreview()"></select>
+
+              <label>Order Quantity (MT)</label>
+              <input id="ordQty" type="number" min="0.5" step="0.5" value="5" oninput="updateOrderPreview()" />
+
+              <div id="orderCalcPreview" style="background:#f8fafc; border:1px solid var(--border); padding:12px; border-radius:10px; font-size:13px; margin-bottom:16px;"></div>
+
+              <button class="btn-primary" style="width: 100%;" onclick="submitCustomerOrder()">Confirm Order &amp; Generate GST Invoice</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Customer Directory &amp; Credit Exposure</h3>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>City</th>
+                    <th>GSTIN</th>
+                    <th>Credit Limit</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Customer Order Fulfillment Pipeline</h3>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Material</th>
+                  <th>Qty (MT)</th>
+                  <th>Grand Total</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VIEW 3: GST BILLING & INVOICES -->
+        <div id="view-billing" class="view-section hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Tax Invoices &amp; Payment Collection (18% GST)</h3>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Order Ref</th>
+                  <th>Customer</th>
+                  <th>Taxable Value</th>
+                  <th>GST (18%)</th>
+                  <th>Invoice Total</th>
+                  <th>Payment Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invoicesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VIEW 4: INVENTORY & PROCUREMENT -->
+        <div id="view-inventory" class="view-section hidden">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Add New Steel / Cement SKU</h3>
+              </div>
+              <label>SKU Code</label>
+              <input id="newSku" type="text" placeholder="e.g., STL-TMT-16" />
+
+              <label>Material Name</label>
+              <input id="newProdName" type="text" placeholder="e.g., Fe-550D TMT Bar 16mm" />
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div>
+                  <label>Category</label>
+                  <select id="newCategory">
+                    <option value="Steel">Steel</option>
+                    <option value="Cement">Cement</option>
+                    <option value="Aggregates">Aggregates</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Rate per MT (₹)</label>
+                  <input id="newPrice" type="number" value="55000" />
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div>
+                  <label>Opening Stock (MT)</label>
+                  <input id="newStock" type="number" value="30" />
+                </div>
+                <div>
+                  <label>Reorder Threshold (MT)</label>
+                  <input id="newReorder" type="number" value="15" />
+                </div>
+              </div>
+
+              <button class="btn-primary" onclick="addNewProduct()">Add Material to Catalog</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Raise Mill / Plant Purchase Order</h3>
+              </div>
+              <label>Select Material</label>
+              <select id="poProduct"></select>
+
+              <label>Supplier Mill / Cement Plant</label>
+              <select id="poSupplier"></select>
+
+              <label>Replenishment Qty (MT)</label>
+              <input id="poQty" type="number" min="1" value="25" />
+
+              <button class="btn-amber" onclick="raisePurchaseOrder()">Submit PO for Manager Approval</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Purchase Orders &amp; Human-in-the-Loop Approvals</h3>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>PO Number</th>
+                  <th>Supplier</th>
+                  <th>Material</th>
+                  <th>Qty (MT)</th>
+                  <th>Status</th>
+                  <th>Approval</th>
+                </tr>
+              </thead>
+              <tbody id="poTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VIEW 5: AI COPILOT & FORECAST -->
+        <div id="view-copilot" class="view-section hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>BUILDFlow AI Business Copilot</h3>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input id="copilotInput" style="flex:1; margin-bottom:0;" type="text"
+                value="Which steel or cement items are low stock and what should we reorder?" />
+              <button class="btn-teal" onclick="askCopilot()">Ask Copilot</button>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-ghost btn-sm" onclick="quickAsk('Show overdue GST invoices and pending receivables')">Overdue Receivables</button>
+              <button class="btn-ghost btn-sm" onclick="quickAsk('Summarize active customer orders and dispatch pipeline')">Order Pipeline</button>
+              <button class="btn-ghost btn-sm" onclick="quickAsk('Give overall business performance summary')">Executive Summary</button>
+            </div>
+            <div id="copilotOutput" class="copilot-box">
+              Ask a question to query live stock levels, customer orders, GST receivables, and 14-day reorder forecasts.
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>14-Day Demand Forecast &amp; Reorder Recommendations</h3>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Material</th>
+                  <th>Current Stock</th>
+                  <th>30d Avg Daily Sales</th>
+                  <th>14d Est. Demand</th>
+                  <th>Suggested Reorder</th>
+                  <th>Rationale</th>
+                </tr>
+              </thead>
+              <tbody id="forecastTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- GST INVOICE PREVIEW MODAL -->
+  <div id="invoiceModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeInvoiceModal()">
+    <div class="modal-card" id="invoiceModalContent"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const SEED_STATE = {
+      products: [
+        { id: 1, sku: "STL-TMT-12", name: "Fe-550D TMT Steel Bar 12mm", category: "Steel", unit: "MT", price: 54000, stock: 14, reorder: 25, leadDays: 6, avgDaily: 3.5 },
+        { id: 2, sku: "CEM-OPC-43", name: "OPC 43 Grade Cement (50kg Bags)", category: "Cement", unit: "MT", price: 6800, stock: 18, reorder: 30, leadDays: 4, avgDaily: 4.0 },
+        { id: 3, sku: "CEM-PPC-53", name: "PPC Pozzolana Cement Bulk", category: "Cement", unit: "MT", price: 7100, stock: 68, reorder: 25, leadDays: 5, avgDaily: 2.8 },
+        { id: 4, sku: "STL-ANG-65", name: "Structural Steel Angle 65x65x6mm", category: "Steel", unit: "MT", price: 56500, stock: 5, reorder: 12, leadDays: 8, avgDaily: 0.4 },
+        { id: 5, sku: "AGG-20MM-01", name: "Crushed Stone Aggregate 20mm", category: "Aggregates", unit: "MT", price: 1350, stock: 210, reorder: 60, leadDays: 3, avgDaily: 9.5 }
+      ],
+      customers: [
+        { id: 1, name: "Apex Infra Builders", city: "Bengaluru", gstin: "29AABCA1234F1Z5", credit: 2500000 },
+        { id: 2, name: "Deccan Metro Contractors", city: "Hyderabad", gstin: "36AABCD5678G1Z2", credit: 3000000 },
+        { id: 3, name: "Kaveri Constructions", city: "Mysuru", gstin: "29AABCK9012H1Z8", credit: 1200000 }
+      ],
+      suppliers: [
+        { id: 1, name: "Vindhya Steel Mills Ltd." },
+        { id: 2, name: "Nandi Cement Works" }
+      ],
+      orders: [
+        { id: 101, orderNo: "ORD-2026-101", customer: "Apex Infra Builders", productName: "Fe-550D TMT Steel Bar 12mm", qty: 6, taxable: 324000, gst: 58320, total: 382320, status: "Dispatched" },
+        { id: 102, orderNo: "ORD-2026-102", customer: "Deccan Metro Contractors", productName: "OPC 43 Grade Cement (50kg Bags)", qty: 20, taxable: 136000, gst: 24480, total: 160480, status: "Confirmed" }
+      ],
+      invoices: [
+        { id: 501, invNo: "GST-INV-501", orderNo: "ORD-2026-101", customer: "Apex Infra Builders", taxable: 324000, gst: 58320, total: 382320, status: "Overdue" },
+        { id: 502, invNo: "GST-INV-502", orderNo: "ORD-2026-102", customer: "Deccan Metro Contractors", taxable: 136000, gst: 24480, total: 160480, status: "Pending" }
+      ],
+      purchaseOrders: [
+        { id: 1, poNo: "PO-2026-01", supplier: "Vindhya Steel Mills Ltd.", productId: 1, productName: "Fe-550D TMT Steel Bar 12mm", qty: 25, status: "PendingApproval", approvedBy: null }
+      ]
+    };
+
+    const ROLES = {
+      admin: "Administrator",
+      sales: "Sales Executive",
+      inventory: "Inventory Manager",
+      accounts: "Accounts Officer"
+    };
+
+    let state = JSON.parse(localStorage.getItem("buildflow_erp_v2")) || structuredClone(SEED_STATE);
+    let currentUser = null;
+
+    function persist() {
+      localStorage.setItem("buildflow_erp_v2", JSON.stringify(state));
+    }
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+
+    /* ================= AUTH ================= */
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("username").value.trim().toLowerCase();
+      const p = document.getElementById("password").value.trim();
+      const err = document.getElementById("loginError");
+
+      if (!ROLES[u] || p !== "demo123") {
+        err.textContent = "Invalid username or password.";
+        err.classList.remove("hidden");
+        return;
+      }
+      err.classList.add("hidden");
+      currentUser = { username: u, role: ROLES[u] };
+      document.getElementById("sidebarUser").textContent = u.toUpperCase();
+      document.getElementById("sidebarRole").textContent = `Role: ${currentUser.role}`;
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      renderAll();
+    });
+
+    function logout() {
+      currentUser = null;
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    function resetDemoData() {
+      state = structuredClone(SEED_STATE);
+      persist();
+      renderAll();
+      toast("Workspace reset to initial synthetic dataset.");
+    }
+
+    /* ================= NAVIGATION ================= */
+    const TITLES = {
+      dashboard: "Executive Overview",
+      orders: "Customer Order Management",
+      billing: "GST Billing & Receivables",
+      inventory: "Inventory & Mill Procurement",
+      copilot: "AI Business Copilot & Demand Forecast"
+    };
+
+    function navigate(section, btn) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      document.getElementById(`view-${section}`).classList.remove("hidden");
+      if (btn) btn.classList.add("active");
+      document.getElementById("pageTitle").textContent = TITLES[section];
+    }
+
+    function navigateByName(section) {
+      const buttons = Array.from(document.querySelectorAll(".nav-item"));
+      const map = { dashboard: 0, orders: 1, billing: 2, inventory: 3, copilot: 4 };
+      navigate(section, buttons[map[section]]);
+    }
+
+    /* ================= RENDERING ================= */
+    function renderAll() {
+      renderKPIs();
+      renderTables();
+      populateDropdowns();
+      updateOrderPreview();
+    }
+
+    function renderKPIs() {
+      const lowStock = state.products.filter(p => p.stock <= p.reorder).length;
+      const totalBilled = state.invoices.reduce((s, i) => s + i.total, 0);
+      const unpaid = state.invoices.filter(i => i.status !== "Paid").reduce((s, i) => s + i.total, 0);
+      const activeOrders = state.orders.filter(o => o.status !== "Delivered").length;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi">
+          <div class="k-label">Total Billed (Incl. GST)</div>
+          <div class="k-val">₹${(totalBilled / 100000).toFixed(2)}L</div>
+          <div class="k-sub">${state.invoices.length} tax invoices generated</div>
+        </div>
+        <div class="kpi ${unpaid > 0 ? "danger" : ""}">
+          <div class="k-label">Pending Receivables</div>
+          <div class="k-val">₹${(unpaid / 100000).toFixed(2)}L</div>
+          <div class="k-sub">Unsettled customer balances</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Active Customer Orders</div>
+          <div class="k-val">${activeOrders}</div>
+          <div class="k-sub">Awaiting dispatch / delivery</div>
+        </div>
+        <div class="kpi ${lowStock > 0 ? "danger" : ""}">
+          <div class="k-label">Low-Stock Materials</div>
+          <div class="k-val">${lowStock}</div>
+          <div class="k-sub">At or below reorder point</div>
+        </div>
+      `;
+    }
+
+    function renderTables() {
+      // Dashboard Stock
+      document.getElementById("dashStockBody").innerHTML = state.products.map(p => {
+        const low = p.stock <= p.reorder;
+        return `
+          <tr>
+            <td><strong>${p.sku}</strong></td>
+            <td>${p.name}</td>
+            <td><strong>${p.stock} ${p.unit}</strong></td>
+            <td>${p.reorder} ${p.unit}</td>
+            <td><span class="badge ${low ? "b-danger" : "b-success"}">${low ? "LOW STOCK" : "IN STOCK"}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      // Dashboard Orders
+      document.getElementById("dashOrdersBody").innerHTML = state.orders.slice(0, 5).map(o => `
+        <tr>
+          <td><strong>${o.orderNo}</strong></td>
+          <td>${o.customer}</td>
+          <td>₹${o.total.toLocaleString("en-IN")}</td>
+          <td><span class="badge ${o.status === "Delivered" ? "b-success" : "b-info"}">${o.status}</span></td>
+        </tr>
+      `).join("");
+
+      // Customers Table
+      document.getElementById("customersTableBody").innerHTML = state.customers.map(c => `
+        <tr>
+          <td><strong>${c.name}</strong></td>
+          <td>${c.city}</td>
+          <td><code>${c.gstin}</code></td>
+          <td>₹${c.credit.toLocaleString("en-IN")}</td>
+        </tr>
+      `).join("");
+
+      // Customer Orders Pipeline
+      document.getElementById("ordersTableBody").innerHTML = state.orders.map(o => `
+        <tr>
+          <td><strong>${o.orderNo}</strong></td>
+          <td>${o.customer}</td>
+          <td>${o.productName}</td>
+          <td>${o.qty} MT</td>
+          <td><strong>₹${o.total.toLocaleString("en-IN")}</strong></td>
+          <td><span class="badge ${o.status === "Delivered" ? "b-success" : o.status === "Dispatched" ? "b-warning" : "b-info"}">${o.status}</span></td>
+          <td>
+            ${o.status === "Confirmed" ? `<button class="btn-amber btn-sm" onclick="advanceOrder(${o.id}, 'Dispatched')">Dispatch</button>` : ""}
+            ${o.status === "Dispatched" ? `<button class="btn-teal btn-sm" onclick="advanceOrder(${o.id}, 'Delivered')">Mark Delivered</button>` : ""}
+            ${o.status === "Delivered" ? "Completed" : ""}
+          </td>
+        </tr>
+      `).join("");
+
+      // Invoices Table
+      document.getElementById("invoicesTableBody").innerHTML = state.invoices.map(inv => `
+        <tr>
+          <td><strong>${inv.invNo}</strong></td>
+          <td>${inv.orderNo}</td>
+          <td>${inv.customer}</td>
+          <td>₹${inv.taxable.toLocaleString("en-IN")}</td>
+          <td>₹${inv.gst.toLocaleString("en-IN")}</td>
+          <td><strong>₹${inv.total.toLocaleString("en-IN")}</strong></td>
+          <td><span class="badge ${inv.status === "Paid" ? "b-success" : "b-danger"}">${inv.status}</span></td>
+          <td style="display:flex; gap:6px;">
+            <button class="btn-ghost btn-sm" onclick="viewInvoice(${inv.id})">View Bill</button>
+            ${inv.status !== "Paid" ? `<button class="btn-teal btn-sm" onclick="settleInvoice(${inv.id})">Mark Paid</button>` : ""}
+          </td>
+        </tr>
+      `).join("");
+
+      // Purchase Orders
+      document.getElementById("poTableBody").innerHTML = state.purchaseOrders.map(po => `
+        <tr>
+          <td><strong>${po.poNo}</strong></td>
+          <td>${po.supplier}</td>
+          <td>${po.productName}</td>
+          <td>${po.qty} MT</td>
+          <td><span class="badge ${po.status === "Approved" ? "b-success" : "b-warning"}">${po.status}</span></td>
+          <td>
+            ${po.status === "PendingApproval"
+              ? `<button class="btn-primary btn-sm" onclick="approvePO(${po.id})">Approve &amp; Add Stock</button>`
+              : `Approved by ${po.approvedBy}`}
+          </td>
+        </tr>
+      `).join("");
+
+      // Forecast Table
+      document.getElementById("forecastTableBody").innerHTML = state.products.map(p => {
+        const est14 = +(p.avgDaily * 14).toFixed(1);
+        const safety = +(p.avgDaily * Math.max(3, Math.floor(p.leadDays / 2))).toFixed(1);
+        const reorder = Math.max(0, +(est14 + safety - p.stock).toFixed(1));
+        return `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.stock} ${p.unit}</td>
+            <td>${p.avgDaily} ${p.unit}/day</td>
+            <td>${est14} ${p.unit}</td>
+            <td><strong>${reorder > 0 ? reorder + " " + p.unit : "Sufficient"}</strong></td>
+            <td>14d demand (${est14}) + safety buffer (${safety}) − stock (${p.stock})</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function populateDropdowns() {
+      document.getElementById("ordCustomer").innerHTML = state.customers.map(c => `<option value="${c.name}">${c.name} (${c.city})</option>`).join("");
+      const prodOpts = state.products.map(p => `<option value="${p.id}">${p.sku} — ${p.name} (₹${p.price.toLocaleString("en-IN")}/MT | Stock: ${p.stock} MT)</option>`).join("");
+      document.getElementById("ordProduct").innerHTML = prodOpts;
+      document.getElementById("poProduct").innerHTML = prodOpts;
+      document.getElementById("poSupplier").innerHTML = state.suppliers.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
+    }
+
+    /* ================= ORDER & BILLING WORKFLOWS ================= */
+    function updateOrderPreview() {
+      const prodId = Number(document.getElementById("ordProduct").value);
+      const qty = Number(document.getElementById("ordQty").value) || 0;
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+      const taxable = Math.round(prod.price * qty);
+      const gst = Math.round(taxable * 0.18);
+      const total = taxable + gst;
+      document.getElementById("orderCalcPreview").innerHTML = `
+        <strong>Billing Breakdown:</strong> Taxable ₹${taxable.toLocaleString("en-IN")} + 18% GST ₹${gst.toLocaleString("en-IN")} =
+        <strong style="color:#1d4ed8;">Grand Total ₹${total.toLocaleString("en-IN")}</strong>
+      `;
+    }
+
+    function submitCustomerOrder() {
+      const customer = document.getElementById("ordCustomer").value;
+      const prodId = Number(document.getElementById("ordProduct").value);
+      const qty = Number(document.getElementById("ordQty").value);
+      const prod = state.products.find(p => p.id === prodId);
+
+      if (qty <= 0 || prod.stock < qty) {
+        toast("Insufficient stock available for this order quantity.");
+        return;
+      }
+
+      prod.stock = +(prod.stock - qty).toFixed(2);
+      const taxable = Math.round(prod.price * qty);
+      const gst = Math.round(taxable * 0.18);
+      const total = taxable + gst;
+
+      const nextOrd = 100 + state.orders.length + 1;
+      const orderNo = `ORD-2026-${nextOrd}`;
+      const invNo = `GST-INV-${500 + state.invoices.length + 1}`;
+
+      state.orders.unshift({
+        id: nextOrd,
+        orderNo,
+        customer,
+        productName: prod.name,
+        qty,
+        taxable,
+        gst,
+        total,
+        status: "Confirmed"
+      });
+
+      state.invoices.unshift({
+        id: 500 + state.invoices.length + 1,
+        invNo,
+        orderNo,
+        customer,
+        taxable,
+        gst,
+        total,
+        status: "Pending"
+      });
+
+      persist();
+      renderAll();
+      toast(`Order ${orderNo} & Tax Invoice ${invNo} created!`);
+    }
+
+    function advanceOrder(orderId, nextStatus) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (ord) {
+        ord.status = nextStatus;
+        persist();
+        renderAll();
+        toast(`${ord.orderNo} updated to ${nextStatus}.`);
+      }
+    }
+
+    function settleInvoice(invId) {
+      const inv = state.invoices.find(i => i.id === invId);
+      if (inv) {
+        inv.status = "Paid";
+        persist();
+        renderAll();
+        toast(`${inv.invNo} marked as Paid.`);
+      }
+    }
+
+    function viewInvoice(invId) {
+      const inv = state.invoices.find(i => i.id === invId);
+      const ord = state.orders.find(o => o.orderNo === inv.orderNo);
+      const cust = state.customers.find(c => c.name === inv.customer);
+      document.getElementById("invoiceModalContent").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:start; border-bottom:2px solid #0f172a; padding-bottom:14px; margin-bottom:16px;">
+          <div>
+            <h2 style="font-size:20px;">TAX INVOICE</h2>
+            <p style="font-size:12.5px; color:#64748b;">BUILDFlow AI — Steel &amp; Cement Distribution</p>
+          </div>
+          <div style="text-align:right; font-size:13px;">
+            <strong>${inv.invNo}</strong><br/>
+            Order Ref: ${inv.orderNo}<br/>
+            Status: <strong>${inv.status}</strong>
+          </div>
+        </div>
+        <div style="margin-bottom:16px; font-size:13.5px;">
+          <strong>Billed To:</strong> ${inv.customer}<br/>
+          <strong>GSTIN:</strong> ${cust ? cust.gstin : "29AABCB0000A1Z5"} | <strong>City:</strong> ${cust ? cust.city : "Bengaluru"}
+        </div>
+        <table style="margin-bottom:16px;">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Qty</th>
+              <th>Taxable (₹)</th>
+              <th>GST 18% (₹)</th>
+              <th>Total (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>${ord ? ord.productName : "Steel & Cement Supply"}</td>
+              <td>${ord ? ord.qty + " MT" : "-"}</td>
+              <td>₹${inv.taxable.toLocaleString("en-IN")}</td>
+              <td>₹${inv.gst.toLocaleString("en-IN")}</td>
+              <td><strong>₹${inv.total.toLocaleString("en-IN")}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button class="btn-ghost btn-sm" onclick="window.print()">Print Invoice</button>
+          <button class="btn-primary btn-sm" onclick="closeInvoiceModal()">Close</button>
+        </div>
+      `;
+      document.getElementById("invoiceModal").classList.remove("hidden");
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById("invoiceModal").classList.add("hidden");
+    }
+
+    /* ================= INVENTORY & PROCUREMENT ================= */
+    function addNewProduct() {
+      const sku = document.getElementById("newSku").value.trim().toUpperCase();
+      const name = document.getElementById("newProdName").value.trim();
+      const category = document.getElementById("newCategory").value;
+      const price = Number(document.getElementById("newPrice").value);
+      const stock = Number(document.getElementById("newStock").value);
+      const reorder = Number(document.getElementById("newReorder").value);
+
+      if (!sku || !name || price <= 0) {
+        toast("Please enter valid SKU, material name, and price.");
+        return;
+      }
+      state.products.push({
+        id: state.products.length + 1,
+        sku,
+        name,
+        category,
+        unit: "MT",
+        price,
+        stock,
+        reorder,
+        leadDays: 5,
+        avgDaily: 1.5
+      });
+      persist();
+      renderAll();
+      toast(`Material ${sku} added to inventory catalog.`);
+    }
+
+    function raisePurchaseOrder() {
+      const prodId = Number(document.getElementById("poProduct").value);
+      const supplier = document.getElementById("poSupplier").value;
+      const qty = Number(document.getElementById("poQty").value);
+      const prod = state.products.find(p => p.id === prodId);
+
+      const nextId = state.purchaseOrders.length + 1;
+      state.purchaseOrders.unshift({
+        id: nextId,
+        poNo: `PO-2026-0${nextId}`,
+        supplier,
+        productId: prod.id,
+        productName: prod.name,
+        qty,
+        status: "PendingApproval",
+        approvedBy: null
+      });
+      persist();
+      renderAll();
+      toast("Purchase order queued for approval.");
+    }
+
+    function approvePO(poId) {
+      if (!["Administrator", "Accounts Officer"].includes(currentUser.role)) {
+        toast(`Role '${currentUser.role}' is not authorized to approve Purchase Orders.`);
+        return;
+      }
+      const po = state.purchaseOrders.find(p => p.id === poId);
+      if (po && po.status === "PendingApproval") {
+        po.status = "Approved";
+        po.approvedBy = currentUser.username;
+        const prod = state.products.find(p => p.id === po.productId);
+        if (prod) prod.stock = +(prod.stock + po.qty).toFixed(2);
+        persist();
+        renderAll();
+        toast(`${po.poNo} approved and ${po.qty} MT added to stock.`);
+      }
+    }
+
+    /* ================= AI COPILOT ================= */
+    function quickAsk(q) {
+      document.getElementById("copilotInput").value = q;
+      askCopilot();
+    }
+
+    function askCopilot() {
+      const q = document.getElementById("copilotInput").value.toLowerCase();
+      const lowItems = state.products.filter(p => p.stock <= p.reorder);
+      const unpaidInvoices = state.invoices.filter(i => i.status !== "Paid");
+      const unpaidTotal = unpaidInvoices.reduce((s, i) => s + i.total, 0);
+      const activeOrders = state.orders.filter(o => o.status !== "Delivered");
+
+      let reply = "";
+      if (q.includes("overdue") || q.includes("invoice") || q.includes("receivable")) {
+        reply = `There are <strong>${unpaidInvoices.length} unpaid/overdue GST invoice(s)</strong> totaling <strong>₹${unpaidTotal.toLocaleString("en-IN")}</strong> (${unpaidInvoices.map(i => i.invNo).join(", ") || "None"}).`;
+      } else if (q.includes("order") || q.includes("dispatch")) {
+        reply = `There are <strong>${activeOrders.length} active customer order(s)</strong> in the dispatch pipeline: ${activeOrders.map(o => `${o.orderNo} (${o.customer} — ${o.status})`).join("; ") || "None"}.`;
+      } else if (q.includes("stock") || q.includes("low") || q.includes("reorder")) {
+        const list = lowItems.map(p => {
+          const est14 = +(p.avgDaily * 14).toFixed(1);
+          const safety = +(p.avgDaily * 3).toFixed(1);
+          const rec = Math.max(0, +(est14 + safety - p.stock).toFixed(1));
+          return `${p.name} (${p.stock} MT left; suggested reorder: ${rec} MT)`;
+        });
+        reply = `<strong>${lowItems.length} material(s)</strong> are currently at or below reorder threshold: ${list.join("; ") || "All inventory levels healthy"}.`;
+      } else {
+        reply = `<strong>Executive Summary:</strong> ${lowItems.length} low-stock SKU(s), ${activeOrders.length} active customer order(s), and ₹${unpaidTotal.toLocaleString("en-IN")} in pending GST receivables.`;
+      }
+
+      document.getElementById("copilotOutput").innerHTML = `
+        <div>${reply}</div>
+        <div style="margin-top:8px; font-size:12px; color:#0f766e;">
+          Grounded in live authorized inventory, billing &amp; order records.
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
